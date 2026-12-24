@@ -113,6 +113,9 @@ jobs:
         with:
           repository: "RSDKModding/Sonic-Mania-Decompilation"
           path: "Sonic-Mania-Decompilation"
+      - name: Enable Plus DLC
+        run: |
+          find Sonic-Mania-Decompilation -type f \( -name "*.c" -o -name "*.cpp" \) -exec sed -i 's/API\.CheckDLC(0)/true/g; s/API->CheckDLC(0)/true/g' {} +
       - name: Checkout Example-Mods
         uses: actions/checkout@v4
         with:
